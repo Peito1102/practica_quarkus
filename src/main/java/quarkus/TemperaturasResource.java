@@ -9,9 +9,6 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import services.TemperaturaService;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.OptionalInt;
 
@@ -47,14 +44,14 @@ public class TemperaturasResource {
     @Produces(MediaType.TEXT_PLAIN)
     @Path("/maxima")
     public Response maxima() {
-        OptionalInt max = temperaturas.maxima();
 
-        if (max.isEmpty()) {
-            return Response.status(Response.Status.NOT_FOUND)
-                    .entity("No se puede hallar el maximo porque no hay temperaturas.").build();
+        if (temperaturas.isEmpty()) {
+            return Response.status(Response.Status.NOT_FOUND).entity("No se puede hallar el maximo porque no hay temperaturas.").build();
+        } else {
+            int temperaturaMaxima = temperaturas.maxima();
+            return Response.ok(Integer.toString(temperaturaMaxima)).build();
         }
-
-        return Response.ok(max.getAsInt()).build();
+        
     }
 
 }

@@ -6,7 +6,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import java.util.*;
 
 @ApplicationScoped
-public class TemperaturaService {
+public class TemperaturaService implements ITemperaturaService {
 
     private List<Temperatura> lista = new ArrayList<>();
 
@@ -18,8 +18,13 @@ public class TemperaturaService {
         return Collections.unmodifiableList(lista);
     }
 
-    public OptionalInt maxima() {
-        return lista.stream().mapToInt(Temperatura::getMaxima).max();
+    public int maxima() {
+        return lista.stream().mapToInt(Temperatura::getMaxima).max().getAsInt();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return lista.isEmpty();
     }
 
 }
